@@ -131,7 +131,9 @@ plan: it retrains the same 72 policies (seeded, so identical; saved to
 `results/confirmatory_policies.json`) and evaluates them on reset seeds 100-107, which training
 never saw. There the policies topple on 28 to 55 % of turns at the band weights, survivors fall
 to 3-6 of 8, and the widest contiguous band shrinks to the single weight 0.8, so **H2
-(robustness across a broad band) is not confirmed on held-out starts**. AP means barely move
+(robustness across a broad band) is not confirmed on held-out starts**. A later re-evaluation of the saved
+policies shows that, at the band weights, every fall on both reset sets is sideways (ML); none
+is front-back (AP). AP means barely move
 (1.57 to 2.47 deg for weights 0.6-3.0), and H1c (command-ratio lower CI 1.31) and the floor
 (1.93 deg) still pass. Results: `results/reward_sweep_heldout.csv`; see PREREGISTRATION
 section 7.
