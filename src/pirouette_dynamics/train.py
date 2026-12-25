@@ -101,7 +101,10 @@ def evaluate(env: PirouetteEnv, policy: Policy, seeds: list[int]) -> RolloutStat
 
 @dataclass(frozen=True)
 class CEMResult:
-    """Converged policy (the final distribution mean) plus the per-iteration elite return."""
+    """Final policy (mean of the last distribution) plus the per-iteration elite return.
+
+    The iteration budget is fixed; reaching it does not mean the search has converged.
+    """
 
     policy: LinearPolicy
     history: list[float]

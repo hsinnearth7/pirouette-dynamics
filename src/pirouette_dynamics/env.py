@@ -8,7 +8,8 @@ learner -- the bundled CEM search, or PPO/SAC from stable-baselines3 -- can be p
 State (normalised observation, 7-d):
     [theta_ap, theta_dot_ap, theta_ml, theta_dot_ml, spin_rev/1.7, arm_radius, phase]
 Action (4-d, each in [-1, 1]):
-    [ankle_torque_ap, ankle_torque_ml, arm_retract_rate, hip_torque_ap]
+    [ankle_torque_ap, ankle_torque_ml, arm_rate, hip_torque_ap]
+    arm_rate > 0 opens the arms (arm_radius runs from 0 = arms in to 1 = arms out).
 
 Physics reuses the Tier A/B model: an inverted-pendulum tilt in the AP and ML planes with a
 bounded ankle torque, a hip torque with a trunk-lean cost, and angular-momentum conservation
